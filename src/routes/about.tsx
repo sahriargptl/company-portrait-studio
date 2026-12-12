@@ -19,7 +19,6 @@ export const Route = createFileRoute("/about")({
 const BOARD = [
   { img: "dir-rashid", name: "Md. Rashid Sahriar", role: "Chairman", bio: "B.URP, Khulna University of Engineering and Technology (KUET); Masters in “GIS for Environment and Development”, Jahangirnagar University. Specialist in GIS analysis, coordinate systems, geoprocessing of cadastral maps, geodesy and GNSS, UAV flying and photogrammetry processing." },
   { img: "dir-mushfiq", name: "Mushfiqur Rahman Chowdhury", role: "Managing Director", bio: "B.URP, KUET; Masters in “GIS for Environment and Development”, Jahangirnagar University. Specialist in GIS analysis, field GIS, data collection design and management, water modelling, environmental impact assessment and geoprocessing of cadastral maps." },
-  { img: "dir-harun", name: "Harun-Or-Rashid", role: "Director (Business Development)", bio: "M.Com. in Management, MCUC. Over two decades of experience in corporate sales since 1998." },
 ];
 
 const INFO: [string, string][] = [
@@ -54,7 +53,7 @@ function About() {
       <section className="bg-muted py-24">
         <div className="mx-auto max-w-7xl px-6">
           <SectionTitle eyebrow="Leadership" title="Board of Directors" center />
-          <div className="mt-14 grid gap-8 md:grid-cols-3">
+          <div className="mt-14 grid gap-8 md:grid-cols-2">
             {BOARD.map((b) => (
               <article key={b.name} className="overflow-hidden rounded-xl bg-card shadow-card">
                 <img src={img(b.img)} alt={b.name} loading="lazy" className="h-72 w-full bg-secondary object-cover object-top" />
