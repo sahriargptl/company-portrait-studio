@@ -56,7 +56,7 @@ function About() {
           <div className="mt-14 grid gap-8 md:grid-cols-2">
             {BOARD.map((b) => (
               <article key={b.name} className="overflow-hidden rounded-xl bg-card shadow-card">
-                <img src={img(b.img)} alt={b.name} loading="lazy" className="h-72 w-full bg-secondary object-cover object-top" />
+                <img src={img(b.img)} alt={b.name} loading="lazy" className="mx-auto h-72 w-auto max-w-full object-contain pt-6" />
                 <div className="p-6">
                   <h3 className="font-display text-xl font-bold text-primary">{b.name}</h3>
                   <p className="text-sm font-semibold text-accent">{b.role}</p>
