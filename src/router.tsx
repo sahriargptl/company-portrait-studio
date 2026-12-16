@@ -10,6 +10,9 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Prerendering requests each page as /about/; the default ("never") answers with a redirect
+    // and the page is skipped, which breaks the static export.
+    trailingSlash: "preserve",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.
     defaultPreloadStaleTime: 0,
   });

@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Static export (user's hosting has no Node.js)
+
+- The site must stay fully prerenderable: every route is listed in `pages` in vite.config.ts, with no server functions, loaders that need a server, or client-only content. Why: the user hosts a plain HTML/PHP copy elsewhere.
+- `bun scripts/export-static.ts <dir>` builds that copy: scripts are stripped, links become `*.html`, images are downloaded to `images/`, and `/contact` becomes `contact.php` with `scripts/contact-handler.php` prepended. Add a new route to both `pages` and the script's `PAGES` map.
+- Anything interactive must work without React in the export (the script adds only the mobile-menu toggle). The contact form's field names must match `scripts/contact-handler.php`.

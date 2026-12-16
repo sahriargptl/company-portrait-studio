@@ -35,17 +35,16 @@ export function SiteHeader() {
             </Link>
           ))}
         </nav>
-        <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+        <button className="md:hidden" aria-label="Menu" aria-expanded={open} data-menu-toggle onClick={() => setOpen(!open)}>
           {open ? <X /> : <Menu />}
         </button>
       </div>
-      {open && (
-        <nav className="flex flex-col border-t border-border px-6 py-4 md:hidden">
-          {NAV.map((n) => (
-            <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-semibold">{n.label}</Link>
-          ))}
-        </nav>
-      )}
+      {/* Always in the HTML so the static export can open it without React. */}
+      <nav data-mobile-menu className={`${open ? "flex" : "hidden"} flex-col border-t border-border px-6 py-4 md:hidden`}>
+        {NAV.map((n) => (
+          <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-2 font-semibold">{n.label}</Link>
+        ))}
+      </nav>
     </header>
   );
 }
